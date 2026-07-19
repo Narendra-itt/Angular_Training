@@ -15,6 +15,7 @@ export class ApiServiceService {
 
   // Current Weather
   getCurrentWeather(city: string): Observable<any> {
+    debugger;
 
     const params = new HttpParams()
       .set('key', this.apiKey)
@@ -23,8 +24,9 @@ export class ApiServiceService {
     return this.http.get(`${this.baseUrl}/current.json`, { params });
   }
 
-  // 7 Day Forecast
+  // 3 Day Forecast
   getForecast(city: string, days: number = 3): Observable<any> {
+    debugger;
 
     const params = new HttpParams()
       .set('key', this.apiKey)
@@ -36,30 +38,6 @@ export class ApiServiceService {
     return this.http.get(`${this.baseUrl}/forecast.json`, { params });
   }
 
- 
-  // searchCity(query: string): Observable<any> {
 
-  //   const params = new HttpParams()
-  //     .set('key', this.apiKey)
-  //     .set('q', query);
-
-  //   return this.http.get(`${this.baseUrl}/search.json`, { params });
-  // }
-
-
-  
-   getHistoricalWeather(city: string, date: string): Observable<any> {
-
-    const params = new HttpParams()
-      .set('key', this.apiKey)
-      .set('q', city)
-      .set('dt', date)
-      .set('aqi', 'yes');
-
-    return this.http.get(
-      `${this.baseUrl}/history.json`,
-      { params }
-    );
-  }
 
 }

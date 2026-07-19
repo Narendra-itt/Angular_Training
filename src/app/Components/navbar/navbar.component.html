@@ -73,6 +73,58 @@
     
       <li><a routerLink="/about">About</a></li>
     </ul>
+    <div class="user-menu" *ngIf="user">
+
+  <button class="profile-btn" (click)="toggleProfile()">
+
+      <div class="avatar">
+        {{ user.name.charAt(0) }}
+      </div>
+
+      <span>
+          Welcome,
+          {{user.name}}
+      </span>
+
+      <i class="fa-solid fa-chevron-down"></i>
+
+  </button>
+
+  <div
+    class="profile-dropdown"
+    *ngIf="showProfile">
+
+      <div class="profile-header">
+
+          <div class="avatar large">
+            {{ user.name.charAt(0) }}
+          </div>
+
+          <div>
+
+            <h4>{{user.name}}</h4>
+
+            <p>{{user.email}}</p>
+
+            <small>{{user.city}}</small>
+
+          </div>
+
+      </div>
+
+      <hr>
+
+      <button (click)="logout()">
+
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+          Sign Out
+
+      </button>
+
+  </div>
+
+</div>
 
   </div>
 </nav>

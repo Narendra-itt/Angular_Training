@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { ApiServiceService } from '../../Services/api-service.service';
 import { CommonModule } from '@angular/common';
 import { indianCities } from '../../assets/indian-cities';
+import { UserService } from '../../Services/userservice/user.service';
+import { User } from '../../models/user/users';
+import { AuthService } from '../../Services/Auth/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,24 +14,29 @@ import { indianCities } from '../../assets/indian-cities';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })
-export class NavbarComponent {
+export class NavbarComponent  {
 
   city = "";
   errorMessage = "";
 
-
+user: User | null = null;
 filteredCities:any[] = [];
 
 showSuggestions = false;
 selectedIndex = -1;
 
 
-
-
-
 constructor(
-  private router: Router
+  private router: Router,
+  private userService: UserService,
+  private auth: AuthService
 ){}
+ngOnInit() {
+  
+    this.user = this.userService.getUser();
+    console.log("logged user",this.user);
+
+}
 
 handleKeyDown(event: KeyboardEvent) {
 
@@ -127,6 +135,7 @@ selectCity(place:any){
 
   this.showSuggestions = false;
   this.selectedIndex = -1;
+  debugger;
 
 }
 
@@ -139,6 +148,7 @@ searchWeather(){
       '/home',
       this.city
     ]);
+    debugger;
 
     this.city = "";
 
@@ -148,5 +158,28 @@ searchWeather(){
 
 
 
+
+showProfile=false;
+
+
+
+
+toggleProfile(){
+
+   this.showProfile=!this.showProfile;
+
+}
+
+logout(){
+
+   this.auth.signout().then(()=>{
+
+      this.userService.setUser(null);
+
+      this.router.navigate(['/login']);
+
+   });
+
+}
 
 }

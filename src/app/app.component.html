@@ -1,4 +1,4 @@
-<app-navbar 
+<app-navbar *ngIf = "currentUser"
 (weatherSearch)="updateWeather($event)">
 </app-navbar>
 

@@ -17,6 +17,8 @@ export class HomepageComponent implements OnInit {
   hourlyForecast: any[] = [];
   selectedDayIndex: number = 0;
   isLoading: boolean = true;
+ 
+
 
   constructor(
     private apiService: ApiServiceService,
@@ -27,17 +29,18 @@ export class HomepageComponent implements OnInit {
     this.route.paramMap.subscribe(params => {
       const city = params.get('city') || 'Jaipur';
       this.fetchWeatherData(city);
+      debugger;
     });
   }
 
   fetchWeatherData(city: string) {
     this.isLoading = true;
 
-   
     this.apiService.getForecast(city, 7).subscribe({
       next: (data) => {
         this.weatherData = data;
         this.forecastDays = data.forecast?.forecastday || [];
+        debugger;
         this.selectDay(0);
 
         this.isLoading = false;
@@ -57,4 +60,8 @@ export class HomepageComponent implements OnInit {
       this.hourlyForecast = this.forecastDays[index].hour;
     }
   }
+
+
+
+
 }

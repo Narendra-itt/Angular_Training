@@ -1,0 +1,125 @@
+<div class="signup-container">
+
+  <div class="signup-card">
+
+    <h1>🌤 Weather App</h1>
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+      Sign up to get personalized weather updates
+    </p>
+
+
+    <div class="form-group">
+      <input
+        type="text"
+        placeholder="Full Name"
+        [(ngModel)]="user.name"
+        [disabled]="loading"
+        required>
+    </div>
+
+
+    <div class="form-group">
+      <input
+        type="email"
+        placeholder="Email Address"
+        [(ngModel)]="user.email"
+        [disabled]="loading"
+        required>
+    </div>
+
+
+    <div class="form-group">
+      <input
+        type="password"
+        placeholder="Password"
+        [(ngModel)]="password"
+        [disabled]="loading"
+        required>
+    </div>
+
+<div class="search-wrapper"> <div class="search-box">
+<span class="search-icon">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</span>
+
+<input
+  type="text"
+  name="city"
+  placeholder="Search city..."
+  [(ngModel)]="user.city"
+  (input)="searchCity($event)"
+  (keydown)="handleKeyDown($event)"
+  autocomplete="off"
+/>
+
+</div> <div class="suggestions" *ngIf="showSuggestions">
+<!-- No results -->
+<div
+  class="no-result"
+  *ngIf="filteredCities.length === 0">
+
+  <span>No results found</span>
+
+  <small>Try searching another city.</small>
+
+</div>
+
+<!-- City results -->
+<div
+  class="suggestion-item"
+  *ngFor="let place of filteredCities; let i = index"
+  [class.active]="selectedIndex === i"
+  (click)="selectCity(place)">
+
+  <div class="city-info">
+
+    <div class="city-name">
+      {{ place.name }}
+    </div>
+
+    <div class="city-details">
+      {{ place.state }}, {{ place.country }}
+    </div>
+
+  </div>
+
+</div>
+
+</div> </div>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+
+    <button 
+      (click)="signup()" 
+      [disabled]="loading">
+
+      <span *ngIf="!loading">
+        Register
+      </span>
+
+      <span *ngIf="loading">
+        <span class="spinner"></span>
+        Creating Account...
+      </span>
+
+    </button>
+
+
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+
+  </div>
+
+</div>
