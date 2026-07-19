@@ -1,0 +1,78 @@
+<!-- Statistics -->
+<div class="stats">
+  <p>Total : {{ list.length }}</p>
+  <p>Completed : {{ completedTasks() }}</p>
+  <p>Pending : {{ remainingTasks() }}</p>
+  <p>Cancelled : {{ cancelledTasks() }}</p>
+</div>
+
+<!-- Filter Buttons -->
+<div class="filters">
+  <button (click)="filterstatus='all'">All</button>
+  <button (click)="filterstatus=1">Initiated</button>
+  <button (click)="filterstatus=0">Completed</button>
+  <button (click)="filterstatus=2">Cancelled</button>
+</div>
+
+@if(filterTask().length === 0){
+<h3>No Tasks Found</h3>
+}
+
+@for(task of filterTask(); track task.id){
+
+<div class="taskcard">
+
+
+
+  <div class="task-info">
+    <h3>{{task.name}}</h3>
+
+    <p class="due-date">
+      Due: {{ task.dueDate || 'No Due Date' }}
+    </p>
+
+    @if(task.status==0){
+    <span class="completed">Completed</span>
+    }
+
+    @if(task.status==1){
+    <span class="initiated">Initiated</span>
+    }
+
+    @if(task.status==2){
+    <span class="cancelled">Cancelled</span>
+    }
+  </div>
+
+  <div class="buttons">
+    <button
+      [disabled]="task.status==0"
+      (click)="changestatus(0,task.id)"
+    >
+      Complete
+    </button>
+
+    <button
+      [disabled]="task.status==1"
+      (click)="changestatus(1,task.id)"
+    >
+      Reset
+    </button>
+
+    <button
+      [disabled]="task.status==2"
+      (click)="changestatus(2,task.id)"
+    >
+      Cancel
+    </button>
+
+    <button (click)="delete(task.id)">
+      Delete
+    </button>
+  </div>
+
+  
+
+</div>
+
+}

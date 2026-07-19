@@ -1,0 +1,180 @@
+.stats {
+
+  display:flex;
+  justify-content:space-between;
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+
+
+.filters {
+
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+
+}
+
+
+
+.taskcard {
+
+  background:white;
+  border-left:6px solid #2563eb;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+
+
+.task-info h3 {
+
+  margin:0;
+  color:#222;
+
+}
+
+
+
+.due-date {
+
+  margin-top:8px;
+  color:#666;
+  font-size:14px;
+
+}
+
+
+
+.completed,
+.initiated,
+.cancelled {
+
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 12px;
+  border-radius:30px;
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+
+}
+
+
+
+.completed {
+
+  background:#16a34a;
+
+}
+
+
+.initiated {
+
+  background:#f59e0b;
+
+}
+
+
+.cancelled {
+
+  background:#dc2626;
+
+}
+
+
+
+.buttons {
+
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+
+}
+
+
+
+.buttons button:nth-child(1){
+
+  background:#16a34a;
+
+}
+
+
+.buttons button:nth-child(2){
+
+  background:#f59e0b;
+
+}
+
+
+.buttons button:nth-child(3){
+
+  background:#dc2626;
+
+}
+
+
+.buttons button:nth-child(4){
+
+  background:#7c3aed;
+
+}
+
+
+.buttons button:nth-child(5){
+
+  background:#374151;
+
+}
+
+
+
+.buttons button:hover {
+
+  opacity:.9;
+
+}
+
+
+
+@media(max-width:768px){
+
+  .stats{
+
+    flex-direction:column;
+    gap:10px;
+
+  }
+
+
+  .filters{
+
+    flex-wrap:wrap;
+
+  }
+
+
+  .buttons{
+
+    flex-direction:column;
+
+  }
+
+
+  .buttons button{
+
+    width:100%;
+
+  }
+
+}
