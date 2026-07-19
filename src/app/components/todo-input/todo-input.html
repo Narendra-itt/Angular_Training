@@ -1,0 +1,21 @@
+<div class="add-task">
+  <input
+    type="text"
+    placeholder="Enter your task*..."
+    #taskInput
+    required
+    (keyup.enter)="addtask(taskInput.value, dueDate.value); taskInput.value=''; dueDate.value=''"
+  />
+
+  <input
+    type="date"
+    #dueDate
+    required
+  />
+
+  <button
+    (click)="addtask(taskInput.value, dueDate.value); taskInput.value=''; dueDate.value=''"
+  >
+    Add Task
+  </button>
+</div>

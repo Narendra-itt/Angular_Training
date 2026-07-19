@@ -1,0 +1,31 @@
+<div class="container">
+
+
+<div class="navbar">
+  <div>
+    <h1>Simple ToDo App</h1>
+    <span>by Narendra Kumar</span>
+  </div>
+</div>
+
+
+<app-todo-input
+(taskAdded)="addtask($event)">
+</app-todo-input>
+
+
+
+<app-todo-list
+
+[list]="list"
+
+(statusChanged)="changestatus($event)"
+
+(taskDeleted)="delete($event)"
+
+>
+</app-todo-list>
+
+
+
+</div>  
