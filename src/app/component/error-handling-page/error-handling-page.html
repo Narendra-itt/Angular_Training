@@ -1,0 +1,86 @@
+<div class="error-container">
+
+  <h2>Error Handling Demo</h2>
+
+  <p class="subtitle">
+    Click a button below to simulate different API errors.
+  </p>
+
+  <div class="button-group">
+
+ 
+    <button class="error-btn" (click)="test400()">
+      Test 400 Error
+    </button>
+
+    <button class="error-btn" (click)="test401()">
+      Test 401 Error
+    </button>
+
+    <button class="error-btn" (click)="test500()">
+      Test 500 Error
+    </button>
+
+    <button class="error-btn" (click)="testNetwork()">
+      Test Network Error
+    </button>
+
+  </div>
+
+
+  @if (errorMessage) {
+    <div class="error-card">
+      <h3>Error Occurred</h3>
+      <p>{{ errorMessage }}</p>
+    </div>
+  }
+
+
+  @if (users.length > 0) {
+    <div class="success-card">
+      <h3>Users Loaded Successfully</h3>
+
+      <ul>
+        @for (user of users; track user.id) {
+          <li>
+            <strong>{{ user.name }}</strong><br>
+            {{ user.email }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+
+  <div class="examples">
+
+    <h3>Common HTTP Errors</h3>
+
+    <div class="example error404">
+      <strong>404 - Not Found</strong>
+      <p>The requested resource could not be found.</p>
+    </div>
+
+    <div class="example error500">
+      <strong>500 - Internal Server Error</strong>
+      <p>The server encountered an unexpected condition.</p>
+    </div>
+
+    <div class="example error401">
+      <strong>401 - Unauthorized</strong>
+      <p>User authentication is required.</p>
+    </div>
+
+    <div class="example error400">
+      <strong>400 - Bad Request</strong>
+      <p>The request contains invalid data.</p>
+    </div>
+
+    <div class="example network">
+      <strong>Network Error</strong>
+      <p>Unable to connect to the server. Check your internet connection.</p>
+    </div>
+
+  </div>
+
+</div>

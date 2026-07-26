@@ -1,0 +1,166 @@
+.error-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.load-btn {
+  display: block;
+  margin: 0 auto 25px;
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.load-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.error-card {
+  background: #fee2e2;
+  border-left: 6px solid #dc2626;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  color: #991b1b;
+}
+.button-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.error-btn {
+  padding: 10px 18px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.error-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+.error-card h3 {
+  margin-top: 0;
+}
+
+.success-card {
+  background: #dcfce7;
+  border-left: 6px solid #16a34a;
+  padding: 20px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  color: #166534;
+}
+
+.success-card h3 {
+  margin-top: 0;
+}
+
+.success-card ul {
+  padding-left: 20px;
+}
+
+.success-card li {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.examples {
+  margin-top: 30px;
+}
+
+.examples h3 {
+  color: #374151;
+  margin-bottom: 15px;
+}
+
+.example {
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border-left: 5px solid;
+}
+
+.example strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.example p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.error404 {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.error500 {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.error401 {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+.error400 {
+  background: #fce7f3;
+  border-color: #ec4899;
+  color: #9d174d;
+}
+
+.network {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #075985;
+}
+
+@media (max-width: 600px) {
+  .error-container {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .load-btn {
+    width: 100%;
+  }
+}
