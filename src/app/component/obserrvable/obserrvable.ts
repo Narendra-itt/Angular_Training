@@ -1,9 +1,10 @@
-import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
-import { ApiPost } from '../../services/apipost/api-post';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ApiPost } from '../../services/apipost/api-post';
 
 @Component({
   selector: 'app-obserrvable',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './obserrvable.html',
   styleUrl: './obserrvable.css',
@@ -11,15 +12,31 @@ import { CommonModule } from '@angular/common';
 export class Obserrvable implements OnInit {
 
   posts: any[] = [];
-loading = true;
-  constructor(private apipost: ApiPost, private cd: ChangeDetectorRef) {}
+  loading = true;
 
-async ngOnInit() {
-    const response: any = await this.apipost.getPosts();
-    this.posts = response.recipes;
-    this.loading = false;
-    this.cd.detectChanges();
-    console.log(this.posts);
-     console.log(this.loading);
+  constructor(
+    private apipost: ApiPost,
+    private cd: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.apipost.getPosts().subscribe({
+      next: (response: any) => {
+        this.posts = response.recipes;
+        this.loading = false;
+
+        console.log(this.posts);
+        console.log(this.loading);
+
+        this.cd.detectChanges(); 
+      },
+      error: (err) => {
+        console.error('Error fetching posts:', err);
+        this.loading = false;
+      },
+      complete: () => {
+        console.log('Request completed');
+      }
+    });
   }
 }
