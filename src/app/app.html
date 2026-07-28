@@ -1,0 +1,66 @@
+<div class="dashboard">
+
+  <h1 class="title">Simple Dashboard</h1>
+
+  <div class="tabs">
+    <button 
+      [class.active]="tab === 'property'"
+      (click)="tab='property'">
+      Property Binding
+    </button>
+
+    <button 
+      [class.active]="tab === 'service'"
+      (click)="tab='service'">
+      Services
+    </button>
+
+    <button 
+      [class.active]="tab === 'di'"
+      (click)="tab='di'">
+      Dependency Injection
+    </button>
+
+    <button 
+      [class.active]="tab === 'observable'"
+      (click)="tab='observable'">
+      Observable
+    </button>
+
+    <button 
+      [class.active]="tab === 'error'"
+      (click)="tab='error'">
+      Error Handling
+    </button>
+  </div>
+
+
+  <div class="content-card">
+
+    @switch(tab){
+
+      @case ('property'){
+        <app-attribute-property-binding></app-attribute-property-binding>
+      }
+
+      @case ('service'){
+        <app-servicepage></app-servicepage>
+      }
+
+      @case ('di'){
+        <app-dependency-injection></app-dependency-injection>
+      }
+
+      @case ('observable'){
+        <app-obserrvable></app-obserrvable>
+      }
+
+      @case ('error'){
+        <app-error-handling></app-error-handling>
+      }
+
+    }
+
+  </div>
+
+</div>

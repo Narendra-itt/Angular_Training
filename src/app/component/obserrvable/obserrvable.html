@@ -1,0 +1,38 @@
+<div class="loading" *ngIf="loading">
+  Loading posts...
+</div>
+
+<div class="recipe-container" *ngIf="!loading">
+  <div class="recipe-card" *ngFor="let post of posts">
+
+    <img class="recipe-image" [src]="post.image" [alt]="post.name">
+
+    <div class="recipe-content">
+      <h2>{{ post.name }}</h2>
+
+      <div class="info">
+        <span class="label">Ingredients:</span>
+        <p>{{ post.ingredients }}</p>
+      </div>
+
+      <div class="details">
+        <div>
+          <span class="label">Difficulty</span>
+          <span class="badge">{{ post.difficulty }}</span>
+        </div>
+
+        <div>
+          <span class="label">Rating</span>
+          <span class="rating">{{ post.rating }}</span>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <span class="label">Instructions:</span>
+        <p>{{ post.instructions }}</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
