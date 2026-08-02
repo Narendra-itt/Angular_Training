@@ -1,0 +1,79 @@
+
+
+<nav class="navbar">
+  <div class="nav-container">
+
+<div class="logo" routerLink="/">
+  <span class="weather-icon">☁️</span>
+  <h2>Weatherly</h2>
+</div>
+
+    <!-- Search -->
+<div class="search-wrapper">
+
+  <div class="search-box">
+
+    <span class="search-icon">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+
+    <input
+      type="text"
+      placeholder="Search city..."
+      [(ngModel)]="city"
+      (input)="searchCity($event)"
+      (keydown)="handleKeyDown($event)"
+    />
+
+  </div>
+
+
+  <div
+    class="suggestions"
+    *ngIf="showSuggestions">
+
+    <div
+      class="no-result"
+      *ngIf="filteredCities.length===0">
+
+      No results found
+
+      <small>Try searching another city.</small>
+
+    </div>
+
+
+    <div
+      class="suggestion-item"
+      *ngFor="let place of filteredCities; let i=index"
+      [class.active]="selectedIndex===i"
+      (click)="selectCity(place); searchWeather()">
+
+      
+
+      <div class="city-info">
+
+        <div class="city-name">
+          {{place.name}}
+        </div>
+
+        <div class="city-details">
+          {{place.state}}, {{place.country}}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+    <ul class="nav-links">
+    
+      <li><a routerLink="/about">About</a></li>
+    </ul>
+
+  </div>
+</nav>
+

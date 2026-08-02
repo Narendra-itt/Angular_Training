@@ -1,0 +1,159 @@
+<div class="weather-dashboard" *ngIf="weatherData">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>
+        {{weatherData.location.name}},
+        {{weatherData.location.region}}
+      </h2>
+      <small>{{weatherData.current.last_updated | date:'medium'}}</small>
+    </div>
+
+    <div class="alert">
+      Moderate Weather
+    </div>
+  </div>
+
+  <div class="top-section">
+    <div class="current-card">
+      <img [src]="'https:' + weatherData.current.condition.icon" [alt]="weatherData.current.condition.text">
+      <h1>{{weatherData.current.temp_c}}°C</h1>
+      <h3>{{weatherData.current.condition.text}}</h3>
+      <p>
+        Feels Like {{weatherData.current.feelslike_c}}°C
+      </p>
+    </div>
+    <div class="map-card">
+      <iframe
+        width="100%"
+        height="100%"
+        style="border:0;"
+        loading="lazy"
+        src="https://maps.google.com/maps?q=jaipur&t=&z=9&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+
+    <div class="stats-card">
+      <div class="stat">
+        <h4>Humidity</h4>
+        <p>{{weatherData.current.humidity}}%</p>
+      </div>
+
+      <div class="stat">
+        <h4>Wind</h4>
+        <p>{{weatherData.current.wind_kph}} km/h</p>
+      </div>
+
+      <div class="stat">
+        <h4>Pressure</h4>
+        <p>{{weatherData.current.pressure_mb}} mb</p>
+      </div>
+
+      <div class="stat">
+        <h4>UV Index</h4>
+        <p>{{weatherData.current.uv}}</p>
+      </div>
+    </div>
+
+  </div>
+
+ 
+
+ <div class="weather-report-panel" *ngIf="weatherData">
+
+  <div class="section-container daily-forecast-row" *ngIf="forecastDays?.length">
+    <div class="day-selector">
+      
+      <div
+        class="day-card-container"
+        *ngFor="let day of forecastDays; let i = index"
+        [class.today-expanded-wrapper]="i === 0"
+        (click)="selectDay(i)"
+      >
+        <div class="day-card" [class.active]="selectedDayIndex === i">
+          
+          <div class="accent-bar"></div>
+
+          <div class="today-content" *ngIf="i === 0">
+            <div class="col-left">
+              <div class="label">Today</div>
+              <img [src]="'https:' + day.day.condition.icon" [alt]="day.day.condition.text">
+            </div>
+            
+            <div class="col-middle temp">
+              <h1>{{day.day.maxtemp_c | number:'1.0-0'}}°</h1>
+              <span class="min">{{day.day.mintemp_c | number:'1.0-0'}}°</span>
+            </div>
+
+            <div class="col-right condition">
+              <p>{{day.day.condition.text}}</p>
+            </div>
+          </div>
+
+          <div class="compact-day-content" *ngIf="i > 0">
+            <div class="header-compact">
+              <span class="label">{{day.date | date:'EEE d'}}th</span>
+            </div>
+            
+            <div class="data-row">
+              <img [src]="'https:' + day.day.condition.icon" [alt]="day.day.condition.text">
+              <div class="temp">
+                <span class="max">{{day.day.maxtemp_c | number:'1.0-0'}}°</span>
+                <span class="min">{{day.day.mintemp_c | number:'1.0-0'}}°</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-container hourly-forecast-row" *ngIf="hourlyForecast?.length">
+    
+    <div class="hourly-scroll-container">
+      <div class="hour-card" *ngFor="let hour of hourlyForecast">
+        
+        <span class="time">{{ hour.time | date:'HH:mm' }}</span>
+        
+        <img [src]="'https:' + hour.condition.icon" [alt]="hour.condition.text" />
+        
+        <span class="temp">{{ hour.temp_c | number:'1.0-0' }}°</span>
+        
+        <div class="rain" *ngIf="hour.chance_of_rain > 0">
+          💧 {{ hour.chance_of_rain }}%
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  <!-- Details -->
+  <h2>Today's Details</h2>
+
+  <div class="details">
+    <div class="box">
+      <h4>Visibility</h4>
+      <p>{{weatherData.current.vis_km}} km</p>
+    </div>
+
+    <div class="box">
+      <h4>Cloud Cover</h4>
+      <p>{{weatherData.current.cloud}}%</p>
+    </div>
+
+    <div class="box">
+      <h4>Heat Index</h4>
+      <p>{{weatherData.current.heatindex_c}}°C</p>
+    </div>
+
+    <div class="box">
+      <h4>Air Quality (PM2.5)</h4>
+      <p>{{weatherData.current.air_quality?.pm2_5 ? (weatherData.current.air_quality.pm2_5 | number:'1.0-1') : 'N/A'}}</p>
+    </div>
+  </div>
+
+</div>
