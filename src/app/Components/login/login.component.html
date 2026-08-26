@@ -1,0 +1,77 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <h1>🌤 Weatherly</h1>
+    <p class="subtitle">Login to check your weather updates</p>
+
+    <form (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label>Email</label>
+
+        <input 
+          type="email"
+          placeholder="Enter your email"
+          [(ngModel)]="email"
+          name="email"
+          required>
+
+      </div>
+
+
+      <div class="form-group">
+        <label>Password</label>
+
+        <input 
+          type="password"
+          placeholder="Enter your password"
+          [(ngModel)]="password"
+          name="password"
+          required>
+
+      </div>
+<!-- 
+
+      <div class="terms">
+
+        <input 
+          type="checkbox" 
+          id="terms"
+          [(ngModel)]="termsAccepted"
+          name="terms">
+
+        <label for="terms">
+          I agree to the 
+          <a href="#">Terms & Conditions</a>
+        </label>
+
+      </div> -->
+
+
+      <p class="error" *ngIf="errorMessage">
+        {{errorMessage}}
+      </p>
+
+
+      <button 
+        type="submit"
+        [disabled]="loading">
+
+        {{loading ? 'Logging in...' : 'Login'}}
+
+      </button>
+
+      <span>{{sucessMessage}}</span>
+
+
+    </form>
+
+
+    <p class="signup">
+      Don't have an account?
+      <a routerLink="/signup">Sign Up</a>
+    </p>
+
+
+  </div>
+</div>

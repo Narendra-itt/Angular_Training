@@ -1,0 +1,75 @@
+<div class="verify-page">
+
+  <div class="verify-card">
+
+
+    <div class="email-icon">
+      ✉️
+    </div>
+
+
+    <h2>
+      Verify your email
+    </h2>
+
+
+    <p class="description">
+      We have sent a verification link to your email address.
+      Please check your inbox and click the verification link
+      to continue.
+    </p>
+
+
+
+    <div 
+      class="message error"
+      *ngIf="errorMessage">
+
+      {{errorMessage}}
+
+    </div>
+
+
+
+    <div class="actions">
+
+
+      <button 
+        class="primary-btn"
+        (click)="checkVerification()"
+        [disabled]="loading">
+
+
+        <span *ngIf="!loading">
+          I have verified my email
+        </span>
+
+
+        <span *ngIf="loading">
+          Checking...
+        </span>
+
+
+      </button>
+      <!-- <button 
+        class="secondary-btn"
+        (click)="resendEmail()">
+
+
+        Resend Email
+      </button> -->
+    </div>
+
+
+
+    <p class="help-text">
+
+      Didn't receive the email?
+      Check your spam folder or resend the verification email.
+
+    </p>
+
+
+  </div>
+
+</div>

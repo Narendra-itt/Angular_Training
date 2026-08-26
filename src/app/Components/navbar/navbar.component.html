@@ -1,0 +1,131 @@
+
+
+<nav class="navbar">
+  <div class="nav-container">
+
+<div class="logo" routerLink="/">
+  <span class="weather-icon">☁️</span>
+  <h2>Weatherly</h2>
+</div>
+
+    <!-- Search -->
+<div class="search-wrapper">
+
+  <div class="search-box">
+
+    <span class="search-icon">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+
+    <input
+      type="text"
+      placeholder="Search city..."
+      [(ngModel)]="city"
+      (input)="searchCity($event)"
+      (keydown)="handleKeyDown($event)"
+    />
+
+  </div>
+
+
+  <div
+    class="suggestions"
+    *ngIf="showSuggestions">
+
+    <div
+      class="no-result"
+      *ngIf="filteredCities.length===0">
+
+      No results found
+
+      <small>Try searching another city.</small>
+
+    </div>
+
+
+    <div
+      class="suggestion-item"
+      *ngFor="let place of filteredCities; let i=index"
+      [class.active]="selectedIndex===i"
+      (click)="selectCity(place); searchWeather()">
+
+      
+
+      <div class="city-info">
+
+        <div class="city-name">
+          {{place.name}}
+        </div>
+
+        <div class="city-details">
+          {{place.state}}, {{place.country}}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+    <ul class="nav-links">
+    
+      <li><a routerLink="/about">About</a></li>
+    </ul>
+    <div class="user-menu" *ngIf="user">
+
+  <button class="profile-btn" (click)="toggleProfile()">
+
+      <div class="avatar">
+        {{ user.name.charAt(0) }}
+      </div>
+
+      <span>
+          Welcome,
+          {{user.name}}
+      </span>
+
+      <i class="fa-solid fa-chevron-down"></i>
+
+  </button>
+
+  <div
+    class="profile-dropdown"
+    *ngIf="showProfile">
+
+      <div class="profile-header">
+
+          <div class="avatar large">
+            {{ user.name.charAt(0) }}
+          </div>
+
+          <div>
+
+            <h4>{{user.name}}</h4>
+
+            <p>{{user.email}}</p>
+
+            <small>{{user.city}}</small>
+
+          </div>
+
+      </div>
+
+      <hr>
+
+      <button (click)="logout()">
+
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+          Sign Out
+
+      </button>
+
+  </div>
+
+</div>
+
+  </div>
+</nav>
+

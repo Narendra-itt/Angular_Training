@@ -1,0 +1,208 @@
+<div class="signup-container">
+
+  <div class="signup-card">
+
+    <h1>🌤 Weatherly</h1>
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+      Sign up to get personalized weather updates
+    </p>
+
+
+    <div class="form-group">
+      <input
+        type="text"
+        placeholder="Full Name"
+        [(ngModel)]="user.name"
+        [disabled]="loading"
+        required>
+    </div>
+
+
+    <div class="form-group">
+      <input
+        type="email"
+        placeholder="Email Address"
+        [(ngModel)]="user.email"
+        [disabled]="loading"
+        required>
+    </div>
+
+
+<div class="form-group password-wrapper">
+
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    placeholder="Password"
+    [(ngModel)]="password"
+    (input)="checkPasswordStrength()"
+    [disabled]="loading"
+    required
+  >
+
+  <button
+    type="button"
+    class="password-toggle"
+    (click)="togglePassword()"
+    [disabled]="loading"
+    [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+  >
+    {{ showPassword ? '🙈' : '👁' }}
+  </button>
+
+</div>
+
+<!-- Password strength -->
+<div class="password-strength" *ngIf="password">
+
+  <div class="strength-header">
+    <span>Password strength</span>
+
+    <span
+      class="strength-text"
+      [class.weak]="passwordStrength === 'Weak'"
+      [class.medium]="passwordStrength === 'Medium'"
+      [class.strong]="passwordStrength === 'Strong'"
+    >
+      {{ passwordStrength }}
+    </span>
+  </div>
+
+  <div class="strength-bar">
+    <div
+      class="strength-progress"
+      [style.width.%]="passwordScore"
+      [class.weak]="passwordStrength === 'Weak'"
+      [class.medium]="passwordStrength === 'Medium'"
+      [class.strong]="passwordStrength === 'Strong'"
+    ></div>
+  </div>
+
+  <div class="password-rules">
+
+    <div [class.valid]="passwordChecks.minLength">
+      <span>
+        {{ passwordChecks.minLength ? '✓' : '○' }}
+      </span>
+      At least 8 characters
+    </div>
+
+    <div [class.valid]="passwordChecks.uppercase">
+      <span>
+        {{ passwordChecks.uppercase ? '✓' : '○' }}
+      </span>
+      One uppercase letter
+    </div>
+
+    <div [class.valid]="passwordChecks.lowercase">
+      <span>
+        {{ passwordChecks.lowercase ? '✓' : '○' }}
+      </span>
+      One lowercase letter
+    </div>
+
+    <div [class.valid]="passwordChecks.number">
+      <span>
+        {{ passwordChecks.number ? '✓' : '○' }}
+      </span>
+      One number
+    </div>
+
+    <div [class.valid]="passwordChecks.special">
+      <span>
+        {{ passwordChecks.special ? '✓' : '○' }}
+      </span>
+      One special character
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="search-wrapper"> <div class="search-box">
+<span class="search-icon">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</span>
+
+<input
+  type="text"
+  name="city"
+  placeholder="Your Preferred city..."
+  [(ngModel)]="user.city"
+  (input)="searchCity($event)"
+  (keydown)="handleKeyDown($event)"
+  autocomplete="off"
+/>
+
+</div> <div class="suggestions" *ngIf="showSuggestions">
+<!-- No results -->
+<div
+  class="no-result"
+  *ngIf="filteredCities.length === 0">
+
+  <span>No results found</span>
+
+  <small>Try searching another city.</small>
+
+</div>
+
+<!-- City results -->
+<div
+  class="suggestion-item"
+  *ngFor="let place of filteredCities; let i = index"
+  [class.active]="selectedIndex === i"
+  (click)="selectCity(place)">
+
+  <div class="city-info">
+
+    <div class="city-name">
+      {{ place.name }}
+    </div>
+
+    <div class="city-details">
+      {{ place.state }}, {{ place.country }}
+    </div>
+
+  </div>
+
+</div>
+
+</div> </div>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+
+   <button
+  type="button"
+  (click)="signup()"
+  [disabled]="loading || !passwordIsStrong">
+  
+  <span *ngIf="!loading">
+    Register
+  </span>
+
+  <span *ngIf="loading">
+    <span class="spinner"></span>
+    Creating Account...
+  </span>
+
+</button>
+
+
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+
+  </div>
+
+</div>
