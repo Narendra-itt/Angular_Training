@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ApiServiceService } from '../../Services/api-service.service';
@@ -12,7 +12,8 @@ import { AuthService } from '../../Services/Auth/auth.service';
   selector: 'app-navbar',
   imports: [RouterLink , RouterOutlet ,FormsModule ,CommonModule],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.css'
+  styleUrl: './navbar.component.css',
+   encapsulation: ViewEncapsulation.Emulated 
 })
 export class NavbarComponent  {
 
@@ -96,8 +97,6 @@ handleKeyDown(event: KeyboardEvent) {
   }
 
 }
-
-
 searchCity(event:any){
 
   this.city = event.target.value;
@@ -139,7 +138,6 @@ selectCity(place:any){
 
 }
 
-
 searchWeather(){
 
   if(this.city.trim()){
@@ -149,29 +147,19 @@ searchWeather(){
       this.city
     ]);
     debugger;
-
     this.city = "";
-
   }
 
 }
 
-
-
-
 showProfile=false;
-
-
-
 
 toggleProfile(){
 
    this.showProfile=!this.showProfile;
-
 }
 
 logout(){
-
    this.auth.signout().then(()=>{
 
       this.userService.setUser(null);
@@ -179,7 +167,5 @@ logout(){
       this.router.navigate(['/login']);
 
    });
-
 }
-
 }

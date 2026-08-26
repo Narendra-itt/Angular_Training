@@ -55,23 +55,47 @@ export class LoginComponent {
 .catch(error => {
 
   this.loading = false;
-console.log(error.code)
-  if (error.code === 'auth/network-request-failed') {
-    this.errorMessage = "Invalid email or password";
-  }
-  else if (error.code === 'auth/user-not-found') {
-    this.errorMessage = "User does not exist";
-  }
-  else if (error.code === 'auth/wrong-password') {
-    this.errorMessage = "Incorrect password";
-    console.log(this.errorMessage)
-  }
-  else {
-    this.errorMessage = "Login failed. Try again.";
-    console.log(this.errorMessage)
-  }
+  console.log(error.code)
+ if (error.code === 'auth/network-request-failed') {
 
-});
+          this.errorMessage =
+            'Network error. Please check your internet connection and try again.';
+
+        }
+        else if (error.code === 'auth/user-not-found') {
+
+          this.errorMessage =
+            'User does not exist. Please check your email or create an account.';
+
+        }
+        else if (error.code === 'auth/wrong-password') {
+
+          this.errorMessage =
+            'Incorrect password. Please try again.';
+
+        }
+        else if (error.code === 'auth/invalid-credential') {
+
+          this.errorMessage =
+            'Invalid email or password. Please check your credentials.';
+
+        }
+        else if (error.code === 'auth/invalid-email') {
+
+          this.errorMessage =
+            'Please enter a valid email address.';
+
+        }else if (error.code === 'auth/email-not-verified') {
+  this.errorMessage =
+    'Please verify your email before logging in. Check your inbox for the verification link.';
+}
+        else {
+
+          this.errorMessage =
+            'Login failed. Please try again.';
+        }
+
+      });
   }
 }
 }

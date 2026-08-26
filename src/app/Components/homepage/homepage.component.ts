@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiServiceService } from '../../Services/api-service.service';
 import { ActivatedRoute } from '@angular/router';
@@ -8,7 +8,8 @@ import { ActivatedRoute } from '@angular/router';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './homepage.component.html',
-  styleUrl: './homepage.component.css'
+  styleUrl: './homepage.component.css',
+   encapsulation: ViewEncapsulation.Emulated 
 })
 export class HomepageComponent implements OnInit {
 
@@ -60,8 +61,4 @@ export class HomepageComponent implements OnInit {
       this.hourlyForecast = this.forecastDays[index].hour;
     }
   }
-
-
-
-
 }

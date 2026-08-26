@@ -5,6 +5,7 @@ import { User } from '../../models/user/users';
 import { createUserWithEmailAndPassword, getIdToken, signInWithEmailAndPassword  ,sendEmailVerification} from 'firebase/auth';
 
 import { Firestore, doc, setDoc ,getDoc} from '@angular/fire/firestore';
+import { throwError } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -35,9 +36,6 @@ export class AuthService {
          sendEmailVerification(
       result.user
     );
-     alert(
-    "Verification email sent. Please check your inbox."
-   );
       return setDoc(doc(this.firestore , "users" ,uid),
       data)
     })  .catch((error) => {
@@ -55,6 +53,14 @@ export class AuthService {
   return signInWithEmailAndPassword(this.auth, email, password)
 
     .then(async (res) => {
+      if(!res.user.emailVerified){
+      await this.auth.signOut();
+
+        const error: any = new Error('Please verify your email before logging in.');
+        error.code = 'auth/email-not-verified';
+
+        throw error;
+      }
 
       const token = await getIdToken(res.user);
 
@@ -65,6 +71,7 @@ export class AuthService {
       const userDoc = await getDoc(
         doc(this.firestore, "users", uid)
       );
+
 
       return userDoc.data() as User;
 

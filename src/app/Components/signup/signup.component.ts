@@ -18,25 +18,89 @@ export class SignupComponent {
   errorMessage: string = '';
   successMessage: string = '';
   loading: boolean = false;
-
+  showPassword = false;
   user: User = {
     name: '',
     email: '',
     city: ''
   };
 
-  password = '';
-
   filteredCities: any[] = [];
   showSuggestions = false;
   selectedIndex = -1;
+
+
+  password: string = '';
+
+passwordStrength: string = '';
+passwordScore: number = 0;
+
+passwordChecks = {
+  minLength: false,
+  uppercase: false,
+  lowercase: false,
+  number: false,
+  special: false
+};
+
+checkPasswordStrength(): void {
+
+  const password = this.password || '';
+
+  this.passwordChecks = {
+    minLength: password.length >= 8,
+    uppercase: /[A-Z]/.test(password),
+    lowercase: /[a-z]/.test(password),
+    number: /[0-9]/.test(password),
+    special: /[^A-Za-z0-9]/.test(password)
+  };
+
+  const checksPassed = Object.values(this.passwordChecks)
+    .filter(Boolean).length;
+
+  switch (checksPassed) {
+
+    case 0:
+    case 1:
+      this.passwordStrength = 'Weak';
+      this.passwordScore = 25;
+      break;
+
+    case 2:
+    case 3:
+      this.passwordStrength = 'Medium';
+      this.passwordScore = 60;
+      break;
+
+    case 4:
+      this.passwordStrength = 'Medium';
+      this.passwordScore = 80;
+      break;
+
+    case 5:
+      this.passwordStrength = 'Strong';
+      this.passwordScore = 100;
+      break;
+  }
+}
+get passwordIsStrong(): boolean {
+  return (
+    this.passwordChecks.minLength &&
+    this.passwordChecks.uppercase &&
+    this.passwordChecks.lowercase &&
+    this.passwordChecks.number &&
+    this.passwordChecks.special
+  );
+}
 
 
   constructor(
     private authService: AuthService,
     private router: Router
   ) {}
-
+togglePassword() {
+  this.showPassword = !this.showPassword;
+}
 
   searchCity(event: any) {
 
@@ -126,8 +190,6 @@ export class SignupComponent {
         break;
     }
   }
-
-
   signup() {
 
     this.errorMessage = '';
@@ -144,17 +206,10 @@ export class SignupComponent {
     }
 
     this.loading = true;
-
-    console.log('2. Calling AuthService');
-
     this.authService.SignUp(this.user, this.password)
       .then(() => {
-
-        console.log('3. User created');
-
         this.loading = false;
         this.successMessage = "User Registered Successfully";
-
         setTimeout(() => {
           this.router.navigate(['/verify-email']);
         }, 1000);

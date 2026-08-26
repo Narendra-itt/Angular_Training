@@ -4,23 +4,21 @@ import { UserService } from '../Services/userservice/user.service';
 
 export const authGuard: CanActivateFn = (route, state) => {
 
-  const userService = inject(UserService);
   const router = inject(Router);
+  const userService = inject(UserService);
 
+  const token = localStorage.getItem('token');
   const user = userService.getUser();
 
-  // User is logged in
-  if (user) {
+  if (token && user) {
 
-    // If user opens "/"
-    if (state.url === '/') {
+    if (state.url === '/' || state.url === '/login') {
       return router.parseUrl(`/home/${user.city}`);
     }
 
     return true;
   }
 
-  // User is not logged in
   if (state.url !== '/login') {
     return router.parseUrl('/login');
   }
